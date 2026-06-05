@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Artem Orlov | AI Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #eaeef2;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #FFFFFF 0%, #A855F7 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 1rem;
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #A855F7;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .navbar {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(5,5,5,0.8);
+            transition: all 0.3s ease;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff, #c084fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 32px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: white;
+            color: black;
+        }
+
+        .btn-primary:hover {
+            background: #e0e0e0;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: #A855F7;
+            background: rgba(168,85,247,0.1);
+        }
+
+        .hero {
+            padding: 80px 0 120px;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        /* ВСЕ ЭЛЕМЕНТЫ СКРЫТЫ ПО УМОЛЧАНИЮ - ОЧЕНЬ ПЛАВНАЯ АНИМАЦИЯ */
+        .hero-badge,
+        .hero h1,
+        .hero-desc,
+        .hero-buttons,
+        .hero-right-block,
+        .work-card,
+        .feature,
+        .quote-block,
+        .contact-buttons .btn,
+        footer {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* КОГДА ЭЛЕМЕНТ ВИДЕН — ПОЯВЛЯЕТСЯ */
+        .hero-badge.visible,
+        .hero h1.visible,
+        .hero-desc.visible,
+        .hero-buttons.visible,
+        .hero-right-block.visible,
+        .work-card.visible,
+        .feature.visible,
+        .quote-block.visible,
+        .contact-buttons .btn.visible,
+        footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Задержки для каскадного эффекта (более плавные, с большими интервалами) */
+        .hero-badge.visible { transition-delay: 0s; }
+        .hero h1.visible { transition-delay: 0.2s; }
+        .hero-right-block.visible { transition-delay: 0.3s; }
+        .hero-desc.visible { transition-delay: 0.45s; }
+        .hero-buttons.visible { transition-delay: 0.65s; }
+
+        .work-card:nth-child(1).visible { transition-delay: 0.1s; }
+        .work-card:nth-child(2).visible { transition-delay: 0.25s; }
+        .work-card:nth-child(3).visible { transition-delay: 0.4s; }
+        .work-card:nth-child(4).visible { transition-delay: 0.55s; }
+        .work-card:nth-child(5).visible { transition-delay: 0.7s; }
+        .work-card:nth-child(6).visible { transition-delay: 0.85s; }
+
+        .feature:nth-child(1).visible { transition-delay: 0.15s; }
+        .feature:nth-child(2).visible { transition-delay: 0.35s; }
+        .feature:nth-child(3).visible { transition-delay: 0.55s; }
+        .feature:nth-child(4).visible { transition-delay: 0.75s; }
+
+        .quote-block.visible { transition-delay: 0.3s; }
+        .contact-buttons .btn.visible { transition-delay: 0.25s; }
+        footer.visible { transition-delay: 0.35s; }
+
+        .hero-badge {
+            background: rgba(168,85,247,0.15);
+            color: #c084fc;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 24px;
+            border: 1px solid rgba(168,85,247,0.3);
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin: 24px 0 32px;
+            max-width: 90%;
+        }
+
+        .hero-buttons {
+            margin-top: 36px;
+        }
+
+        .hero-right-block {
+            flex: 0.8;
+            background: radial-gradient(circle at 30% 40%, #1e1a2f, #030303);
+            border-radius: 32px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid #2c2440;
+        }
+
+        .works {
+            padding: 80px 0;
+            background: #0a0a0a;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+
+        .work-card {
+            background: #111;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #1f1f1f;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #A855F7;
+            box-shadow: 0 20px 35px -12px rgba(168,85,247,0.3);
+            transition: all 0.4s ease;
+        }
+
+        .work-img {
+            width: 100%;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            overflow: hidden;
+        }
+
+        .work-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+
+        .work-card:hover .work-img img {
+            transform: scale(1.08);
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-title {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .work-desc {
+            color: #8a8f99;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .why-me {
+            padding: 100px 0;
+        }
+
+        /* СЕТКА ДЛЯ 4 КРУПНЫХ КАРТОЧЕК (2x2) */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin: 56px 0 40px;
+        }
+
+        .feature {
+            background: #0c0c0c;
+            padding: 40px 32px;
+            border-radius: 32px;
+            border: 1px solid #1c1c1c;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #A855F7;
+            background: #111;
+            transition: all 0.35s ease;
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #A855F7;
+            margin-bottom: 24px;
+            transition: transform 0.4s ease;
+        }
+
+        .feature:hover i {
+            transform: scale(1.1);
+        }
+
+        .feature h3 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .feature p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #b0b5c0;
+        }
+
+        .quote-block {
+            background: linear-gradient(125deg, #0f0f15, #050508);
+            border-radius: 48px;
+            padding: 48px;
+            text-align: center;
+            border: 1px solid #2c2c38;
+            margin-top: 40px;
+        }
+
+        .contact {
+            padding: 80px 0;
+            background: #000;
+            text-align: center;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0 20px;
+        }
+
+        footer {
+            padding: 32px 0;
+            border-top: 1px solid #111;
+            text-align: center;
+            color: #5a5f6e;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .hero-grid { flex-direction: column; text-align: center; }
+            .hero-desc { max-width: 100%; }
+            .nav-links { display: none; }
+            .container { padding: 0 20px; }
+            .quote-block { padding: 32px 20px; }
+            .work-img {
+                height: 200px;
+            }
+            /* На телефонах карточки становятся в 1 колонку */
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .feature {
+                padding: 28px 24px;
+            }
+            .feature h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .features-grid {
+                gap: 24px;
+            }
+            .feature {
+                padding: 32px 24px;
+            }
+            .feature h3 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <span class="logo">✦ Artem Orlov</span>
+        <div class="nav-links">
+            <a href="#works">Работы</a>
+            <a href="#why">Почему я</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge">Artem Orlov / AI Визуал</span>
+                <h1>Я помогаю брендам<br> создавать контент быстрее и дешевле</h1>
+                <p class="hero-desc">AI-специалист | Разрабатываю визуальные стратегии | Фото/Видео контент</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary" style="margin-right: 16px;">Начать проект</a>
+                    <a href="#works" class="btn btn-outline">Смотреть портфолио</a>
+                </div>
+            </div>
+            <div class="hero-right-block">
+                <i class="fas fa-brain" style="font-size: 4rem; color: #A855F7; opacity: 0.8;"></i>
+                <p style="margin-top: 20px; font-weight: 300;">AI-native creative<br><span style="color:#A855F7;">Higgsfield.ai</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="works" id="works">
+        <div class="container">
+            <span class="section-tag">ПОРТФОЛИО</span>
+            <h2>Мои работы</h2>
+            <p style="color:#9ca3af; max-width: 600px;">Визуальные решения для брендов, которые хотят выделяться</p>
+
+            <div class="grid">
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/WbrjktzG/2026-06-05-21-04-13.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №1</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/cL0qtmPD/2026-06-05-21-04-16.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №2</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/2S2tbfQR/2026-06-05-21-07-16.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №3</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/x8DpDj2G/2026-06-05-21-07-21.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №4</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/mgXdZy4Z/2026-06-05-21-07-26.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №5</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-img">
+                        <img src="https://i.postimg.cc/PqvMXG2s/2026-06-05-21-09-35.jpg">
+                    </div>
+                    <div class="work-info">
+                        <div class="work-title">Пример №6</div>
+                        <div class="work-desc">Higgsfield.ai</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-me" id="why">
+        <div class="container">
+            <span class="section-tag">ПОЧЕМУ ОН, А НЕ Я...</span>
+            <h2>Почему работают<br>именно со мной?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-gem"></i>
+                    <h3>Стратегический визуал</h3>
+                    <p>Не просто картинки, а контент, который усиливает позиционирование бренда и помогает выделяться среди конкурентов</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>Быстрый запуск</h3>
+                    <p>От идеи до готового контента за 24-48 часов без лишних трат и нервов</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Контроль результата</h3>
+                    <p>Каждый визуал проходит ручную доработку и адаптацию под задачи бренда</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Масштабирование</h3>
+                    <p>От одного концепта до десятка рекламных материалов, разных локаций и моделей</p>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                <i class="fas fa-quote-left" style="font-size: 2rem; color: #A855F7; opacity: 0.6; margin-bottom: 16px; display: block;"></i>
+                <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">«AI создаёт картинки, а я создаю контент, который работает на бренд.»</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <span class="section-tag">СВЯЗЬ</span>
+            <h2>Связаться со мной</h2>
+            <p style="color:#aaa; max-width: 500px; margin: 16px auto;">Напишите мне — обсудим идеи, сроки и бюджет.</p>
+            <div class="contact-buttons">
+                <a href="https://t.me/orlov_officiall" class="btn btn-primary"><i class="fab fa-telegram"></i> Telegram</a>      
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 24px;">✉️ Ответ обычно в течение 3 часов</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Artem Orlov — ✦ AI-специалист | Разработка визуальной стратегии | Фото/Видео контент</p>
+    </div>
+</footer>
+
+<script>
+    // АНИМАЦИЯ ПРИ СКРОЛЛЕ - ОЧЕНЬ ПЛАВНАЯ
+    const observerOptions = {
+        threshold: 0.08,      // Всего 8% элемента достаточно для появления (раньше)
+        rootMargin: "0px 0px -10px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    // Элементы Hero-блока
+    document.querySelectorAll('.hero-badge, .hero h1, .hero-desc, .hero-buttons, .hero-right-block').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Карточки работ
+    document.querySelectorAll('.work-card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // Преимущества
+    document.querySelectorAll('.feature').forEach(feature => {
+        observer.observe(feature);
+    });
+
+    // Цитата
+    const quote = document.querySelector('.quote-block');
+    if (quote) observer.observe(quote);
+
+    // Кнопки в контактах
+    document.querySelectorAll('.contact-buttons .btn').forEach(btn => {
+        observer.observe(btn);
+    });
+
+    // Футер
+    const footer = document.querySelector('footer');
+    if (footer) observer.observe(footer);
+
+    // Проверяем видимые элементы при загрузке
+    setTimeout(() => {
+        document.querySelectorAll('.hero-badge, .hero h1, .hero-desc, .hero-buttons, .hero-right-block, .work-card, .feature, .quote-block, .contact-buttons .btn, footer').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 30) {
+                el.classList.add('visible');
+            }
+        });
+    }, 300);
+</script>
+
+</body>
+</html>
